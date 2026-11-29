@@ -279,7 +279,10 @@ std::vector<cRZBaseString> SC4DirectoryEnumerator::GetDatFiles(const cIGZString&
 
 		DWORD lastError = GetLastError();
 
-		if (lastError != ERROR_SUCCESS && lastError != ERROR_NO_MORE_FILES)
+		if (lastError != ERROR_SUCCESS
+			&& lastError != ERROR_FILE_NOT_FOUND
+			&& lastError != ERROR_PATH_NOT_FOUND
+			&& lastError != ERROR_NO_MORE_FILES)
 		{
 			LogWin32Error("FindNextFileW", lastError, searchDirectory);
 		}
@@ -288,7 +291,10 @@ std::vector<cRZBaseString> SC4DirectoryEnumerator::GetDatFiles(const cIGZString&
 	{
 		DWORD lastError = GetLastError();
 
-		if (lastError != ERROR_SUCCESS && lastError != ERROR_NO_MORE_FILES)
+		if (lastError != ERROR_SUCCESS
+			&& lastError != ERROR_FILE_NOT_FOUND
+			&& lastError != ERROR_PATH_NOT_FOUND
+			&& lastError != ERROR_NO_MORE_FILES)
 		{
 			LogWin32Error("FindFirstFileExW", lastError, searchDirectory);
 		}
