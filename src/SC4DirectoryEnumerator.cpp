@@ -48,7 +48,7 @@ namespace
 		DWORD error,
 		const std::wstring& fileName)
 	{
-		const cRZBaseString fileNameAsUtf8 = StringConversion::FromUtf16(fileName);
+		const cRZBaseString fileNameAsUtf8 = StringConversion::FromUtf16(PathUtil::RemoveExtendedPathPrefix(fileName));
 
 		Logger::GetInstance().WriteLineFormatted(
 			LogLevel::Error,
