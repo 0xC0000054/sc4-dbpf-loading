@@ -52,7 +52,7 @@ namespace
 
 		Logger::GetInstance().WriteLineFormatted(
 			LogLevel::Error,
-			"{0} failed with error code {1}. Path={2}",
+			"%s failed with error code %u. Path=%s",
 			win32MethodName,
 			error,
 			fileNameAsUtf8.ToChar());
